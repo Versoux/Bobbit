@@ -1,0 +1,156 @@
+﻿<UserControl xmlns:Controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" x:Class="Bobbit.Views.Controls.HelpView.TroubleshootingHelp"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Bobbit.Views.Controls.HelpView"
+             mc:Ignorable="d" 
+             d:DesignHeight="1500" d:DesignWidth="800">
+    <StackPanel>
+        <Border Style="{StaticResource SettingRow}" BorderBrush="{DynamicResource AccentFillColorDefaultBrush}" BorderThickness="0">
+            <StackPanel>
+                <Controls:TextBlock Text="Troubleshooting" FontTypography="Title" Foreground="{DynamicResource AccentTextFillColorTertiaryBrush}" x:Name="TroubleshootingSection"/>
+                <Border Height="1" Background="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,5,0,15"/>
+
+                <Controls:TextBlock Text="Download errors" FontTypography="Subtitle" Margin="0,0,0,10" Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>HTTP 403 (Forbidden)</Bold> - Website received the download request and refused.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="10,0,0,5">
+                    Potential fixes:
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,15">
+                    ● Update this app and its dependencies
+                    <LineBreak/>
+                    ● Check if content requires authorization
+                    <LineBreak/>
+                    ● Check if network configurations are required or interfering
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>HTTP 429 (Too many requests)</Bold> - Website is currently limiting requests. Likely received too many from the given IP.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="10,0,0,5">
+                    Potential fixes:
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,15">
+                    ● Wait and try again (avoid excessive retries)
+                    <LineBreak/>
+                    ● Lower concurrent fragments in the download settings
+                    <LineBreak/>
+                    ● Disable VPN or change servers
+                    <LineBreak/>
+                    ● Check if network configurations are required or interfering
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>Sign in to confirm you're not a bot</Bold> - Website flagged the request for verification.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="10,0,0,5">
+                    Potential fixes:
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,15">
+                    ● Update this app and its dependencies
+                    <LineBreak/>
+                    ● Avoid excessive requests
+                    <LineBreak/>
+                    ● Try using browser cookies
+                    <LineBreak/>
+                    ● Disable VPN or change servers
+                    <LineBreak/>
+                    ● Check if network configurations are required or interfering
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>Connection timed out</Bold> - Could not establish or maintain connection with website
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="10,0,0,5">
+                    Potential fixes:
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,15">
+                    ● Check your internet connection
+                    <LineBreak/>
+                    ● Wait and try again
+                    <LineBreak/>
+                    ● Check firewall, VPN, and network settings
+                    <LineBreak/>
+                    ● Check if the host is experiencing an outage
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>Requested format is not available or merge failed</Bold> - The audio/video format you requested was not available or FFmpeg ran into an issue.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="10,0,0,5">
+                    Potential fixes:
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,15">
+                    ● Change your selected audio/video codec
+                    <LineBreak/>
+                    ● Update ffmpeg
+                    <LineBreak/>
+                    ● Try re-encoding if desired codec is necessary
+                    <LineBreak/>
+                    ● Use compatibility preset (this uses generic yt-dlp download arguments)
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>Video unavailable</Bold> - Video could not be accessed by yt-dlp. Video could have been deleted or made private.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="10,0,0,5">
+                    Potential fixes:
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,15">
+                    ● Check if account is required and signed in
+                    <LineBreak/>
+                    ● Check if video is accessible in your region
+                    <LineBreak/>
+                    ● Check if network configurations are required or interfering
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>JavaScript runtime or signature extraction error</Bold> - Yt-dlp could not complete a JavaScript related process. Could be related to a website update.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="10,0,0,5">
+                    Potential fixes:
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,15">
+                    ● Update this app and its dependencies
+                    <LineBreak/>
+                    ● Verify that deno is installed and correctly located in the path settings
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>FFmpeg error or not found</Bold> - FFmpeg ran into an issue or could not be found.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="10,0,0,5">
+                    Potential fixes:
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,30">
+                    ● Update this app and its dependencies
+                    <LineBreak/>
+                    ● Verify that FFmpeg is installed and correctly located in the path settings
+                </Controls:TextBlock>
+
+
+
+                <Controls:TextBlock Text="Known issues" FontTypography="Subtitle" Margin="0,0,0,10" Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,30">
+                    ● MP4 does not seem to play nice with split by chapters. Seeking through the videos resets the timer
+                    <LineBreak/>
+                    ● MOV does not support thumbnail embedding.
+                </Controls:TextBlock>
+
+                <Controls:TextBlock Text="Report a problem" FontTypography="Subtitle" Margin="0,0,0,10" Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    Having issues with the app? 
+                </Controls:TextBlock>
+                <Controls:HyperlinkButton Content="Fill out a bug report" Margin="0,0,0,30"
+                          NavigateUri="https://github.com/yt-dlp/yt-dlp#output-template">
+                    <Controls:HyperlinkButton.Icon>
+                        <Controls:SymbolIcon Symbol="Open20" FontSize="16"/>
+                    </Controls:HyperlinkButton.Icon>
+                </Controls:HyperlinkButton>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

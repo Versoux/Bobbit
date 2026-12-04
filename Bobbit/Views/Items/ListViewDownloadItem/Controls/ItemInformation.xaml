@@ -1,0 +1,191 @@
+﻿<UserControl xmlns:Controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui"  x:Class="Bobbit.Views.Items.ListViewDownloadItem.Controls.ItemInformation"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:enums="clr-namespace:Bobbit.Models.Enums"
+             xmlns:local="clr-namespace:Bobbit.Views.Items.ListViewDownloadItem.Controls"
+             mc:Ignorable="d" 
+             d:DesignHeight="150" d:DesignWidth="500">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="150"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto" MinHeight="100"/>
+            <RowDefinition Height="25"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="5" Grid.RowSpan="2">
+            <Controls:TextBlock Text="{Binding TitleText}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"/>
+            <Controls:TextBlock Text="{Binding UploaderText}" Margin="0,5,0,0"/>
+
+            <StackPanel.Style>
+                <Style TargetType="StackPanel">
+                    <Setter Property="Visibility" Value="Visible"/>
+
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding State}" Value="{x:Static enums:DownloadState.FetchingInfo}">
+                            <Setter Property="Visibility" Value="Hidden"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding State}" Value="{x:Static enums:DownloadState.Failed}">
+                            <Setter Property="Visibility" Value="Hidden"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </StackPanel.Style>
+        </StackPanel>
+        
+        <Controls:TextBlock Text="{Binding DurationAndSizeText}" Grid.Row="1" Grid.RowSpan="2" Margin="5,0,5,10" VerticalAlignment="Bottom">
+            <Controls:TextBlock.Style>
+                <Style TargetType="Controls:TextBlock">
+                    <Setter Property="Visibility" Value="Visible"/>
+
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding State}" Value="{x:Static enums:DownloadState.FetchingInfo}">
+                            <Setter Property="Visibility" Value="Hidden"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding State}" Value="{x:Static enums:DownloadState.Failed}">
+                            <Setter Property="Visibility" Value="Hidden"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Controls:TextBlock.Style>
+        </Controls:TextBlock>
+
+        <Controls:ProgressRing
+            Height="80" Width="80"
+            Grid.Row="1" Grid.RowSpan="1"
+            Grid.Column="3" Margin="5"
+            Foreground="{Binding State, Converter={StaticResource StateToColorConverter}}"
+            IsIndeterminate="{Binding State, Converter={StaticResource StateToIndeterminateConverter}}">
+
+            <Controls:ProgressRing.Style>
+                <Style TargetType="Controls:ProgressRing" BasedOn="{StaticResource {x:Type Controls:ProgressRing}}">
+                    <Setter Property="Progress" Value="{Binding DownloadProgress.Percent}"/>
+                    <Setter Property="Visibility" Value="Visible"/>
+
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding State}" Value="{x:Static enums:DownloadState.Queued}">
+                            <Setter Property="Visibility" Value="Hidden"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding State}" Value="{x:Static enums:DownloadState.Ready}">
+                            <Setter Property="Visibility" Value="Hidden"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding State}" Value="{x:Static enums:DownloadState.Completed}">
+                            <Setter Property="Visibility" Value="Hidden"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding State}" Value="{x:Static enums:DownloadState.Failed}">
+                            <Setter Property="Visibility" Value="Hidden"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Controls:ProgressRing.Style>
+        </Controls:ProgressRing>
+
+        <Controls:TextBlock Text="{Binding PercentText}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Grid.Row="1" Grid.RowSpan="1"
+                            Grid.Column="3"
+                            Visibility="{Binding State, Converter={StaticResource StateToRateVisibilityConverter}}">
+
+
+            <!--<Controls:TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Visibility" Value="Visible"/>
+
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding State}" Value="{x:Static enums:DownloadState.Completed}">
+                            <Setter Property="Visibility" Value="Hidden"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Controls:TextBlock.Style>-->
+        </Controls:TextBlock>
+
+        <Controls:SymbolIcon Symbol="Checkmark20" Width="80" Height="80"
+                             FontSize="50"
+                             Foreground="{DynamicResource SystemFillColorSuccessBrush}"
+                             Grid.Row="1" Grid.RowSpan="1"
+                             Grid.Column="3" Margin="5">
+            <Controls:SymbolIcon.Style>
+                <Style TargetType="Controls:SymbolIcon">
+                    <Setter Property="Visibility" Value="Hidden"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding State}" Value="{x:Static enums:DownloadState.Completed}">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Controls:SymbolIcon.Style>
+        </Controls:SymbolIcon>
+        
+        <Controls:SymbolIcon Symbol="Dismiss20" Width="80" Height="80"
+                             FontSize="50"
+                             Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                             Grid.Row="1" Grid.RowSpan="1"
+                             Grid.Column="3" Margin="5">
+            <Controls:SymbolIcon.Style>
+                <Style TargetType="Controls:SymbolIcon">
+                    <Setter Property="Visibility" Value="Hidden"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding State}" Value="{x:Static enums:DownloadState.Failed}">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Controls:SymbolIcon.Style>
+        </Controls:SymbolIcon>
+
+        <Controls:TextBlock Text="{Binding RateText}"
+                            HorizontalAlignment="Center"    
+                            VerticalAlignment="Center"
+                            Grid.Row="2" Grid.Column="3">
+
+            <Controls:TextBlock.Style>
+                <Style TargetType="Controls:TextBlock">
+                    <Setter Property="Visibility" Value="Hidden"/>
+
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding State}" Value="{x:Static enums:DownloadState.DownloadingAudio}">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding State}" Value="{x:Static enums:DownloadState.DownloadingVideo}">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Controls:TextBlock.Style>
+        </Controls:TextBlock>
+
+        <Controls:TextBlock Text="{Binding StatusText}"
+                                HorizontalAlignment="Center"
+                                Grid.Row="0" Grid.Column="3" Margin="5"/>
+
+        <StackPanel Grid.Row="0" Grid.RowSpan="3" Grid.ColumnSpan="3" VerticalAlignment="Center" MaxWidth="325" MaxHeight="150" Margin="5">
+            <Controls:TextBlock Text="{Binding ErrorMessage}" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+            <Controls:Button Content="Retry" 
+                             Command="{Binding PauseOrResumeDownload}"
+                             CommandParameter="{Binding}"
+                             HorizontalAlignment="Center" Margin="0,10,0,0"/>
+
+            <StackPanel.Style>
+                <Style TargetType="StackPanel">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding State}" Value="{x:Static enums:DownloadState.Failed}">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </StackPanel.Style>
+        </StackPanel>
+    </Grid>
+</UserControl>

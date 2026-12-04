@@ -1,0 +1,109 @@
+﻿<UserControl xmlns:Controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" x:Class="Bobbit.Views.Controls.HelpView.AppSettingsHelp"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Bobbit.Views.Controls.HelpView"
+             mc:Ignorable="d" 
+             d:DesignHeight="1500" d:DesignWidth="800">
+    <StackPanel>
+        <Border Style="{StaticResource SettingRow}" BorderBrush="{DynamicResource AccentFillColorDefaultBrush}" BorderThickness="0">
+            <StackPanel>
+                <Controls:TextBlock Text="App settings" FontTypography="Title" Foreground="{DynamicResource AccentTextFillColorTertiaryBrush}"/>
+                <Border Height="1" Background="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,5,0,15"/>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                    <Bold>Note</Bold> - any changes to download-related settings will only affect unstarted downloads
+                </Controls:TextBlock>
+                <Controls:TextBlock Text="Appearance" FontTypography="Subtitle" Margin="0,0,0,10" Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,30">
+                    Here you can customize the interface's theme and accent color.
+                </Controls:TextBlock>
+                
+                
+                <Controls:TextBlock Text="Download" FontTypography="Subtitle" Margin="0,0,0,10" Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>Max concurrent downloads</Bold> sets how many videos can be downloaded at once.
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>Concurrent fragments</Bold> breaks downloads into chunks and downloads them in parallel. This may improve download times, but the value is capped at 4 to lower the risk server blocks and rate limiting.
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>Duplicate item behavior</Bold> controls how duplicate items are handled in the queue.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,15">
+                    ● <Bold>Ask</Bold> will prompt you every time a duplicate is added.
+                    <LineBreak/>
+                    ● <Bold>Add</Bold> keeps all duplicates without asking.
+                    <LineBreak/>
+                    ● <Bold>Remove</Bold> deletes all duplicates without asking.
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>Only queue playlists from direct links</Bold> is a YouTube only feature that will ignore the fact that a video is part of a playlist and only queue the video you provided. Playlists will still work, you just have to explicitly provide the link.
+                </Controls:TextBlock>
+                
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>Quick metadata fetching</Bold> helps speed up metadata fetching, particularly with playlists, but may not include details such as the thumbnail or approximate size of the item. Individual items may still populate extra information. This <Bold>does not</Bold> affect embeded metadata in the actual download.
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>Custom name templates</Bold> allow further customization of output file names.
+                </Controls:TextBlock>
+                <Controls:HyperlinkButton Content="Read the yt-dlp naming conventions" Margin="0,0,0,30" HorizontalAlignment="Left"
+                                          NavigateUri="https://github.com/yt-dlp/yt-dlp#output-template">
+                    <Controls:HyperlinkButton.Icon>
+                        <Controls:SymbolIcon Symbol="Open20"/>
+                    </Controls:HyperlinkButton.Icon>
+                </Controls:HyperlinkButton>
+
+
+                <Controls:TextBlock Text="Network" FontTypography="Subtitle" Margin="0,0,0,10" Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>A proxy</Bold> routes your download request through another server instead of connecting you directly. This can help with network restrictions, privacy, and accessing region locked content where permitted.
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>Custom headers</Bold> allow you to modify or add HTTP headers sent to a website for your download request. Some websites require headers for authentication.
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,30">
+                    <Bold>Browser impersonation</Bold> makes download requests resemble those generated by a browser. Some websites treat automated requests differently from browser requests. Impersonation does not guarantee access.
+                </Controls:TextBlock>
+
+
+                <Controls:TextBlock Text="Cookies" FontTypography="Subtitle" Margin="0,0,0,10" Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>Cookies</Bold> allow the downloader to access content using your credentials. This can help if content requires user authentication.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,30">
+                    ● Cookies can be read from a supported browser or a dedicated file.
+                    <LineBreak/>
+                    ● Cookies may contain sensitive information. Avoid sharing them with others.
+                    <LineBreak/>
+                    ● Cookies do not grant additional account permissions.
+                </Controls:TextBlock>
+
+
+                <Controls:TextBlock Text="Paths" FontTypography="Subtitle" Margin="0,0,0,10" Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    Here you can view and change your download destination and dependency paths. Useful if you want to use custom versions of ytdlp, FFmpeg, or deno.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,30">
+                    ● Resetting path settings will erase existing dependency paths, but not uninstall them. Click "Install / Verify" in the dependency settings to repopulate them.
+                </Controls:TextBlock>
+
+
+                <Controls:TextBlock Text="Dependencies" FontTypography="Subtitle" Margin="0,0,0,10" Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    Here you can change whether dependencies update automatically. You can also disable the update warning that shows in the download queue.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,15">
+                    ● Resetting dependency settings <Bold>does not</Bold> delete the dependencies. It only resets the auto update and ignore warning options.
+                </Controls:TextBlock>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

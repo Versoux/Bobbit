@@ -1,0 +1,135 @@
+﻿<UserControl xmlns:Controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui"  x:Class="Bobbit.Views.SettingsViews.CookieSettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Bobbit.Views.SettingsViews"
+             xmlns:behaviors="clr-namespace:Bobbit.Behaviors"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800" Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  CanContentScroll="False"
+                  behaviors:SmoothScrollBehavior.IsEnabled="True">
+        <StackPanel>
+            
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Use cookies"/>
+                    <Controls:ToggleSwitch Background="{DynamicResource AccentFillColorDefaultBrush}" 
+                                           Command="{Binding ShowCookieWarning}"
+                                           IsChecked="{Binding UseCookies, Mode=TwoWay}" Grid.Column="2"/>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource SettingRow}"
+                    Visibility="{Binding UseCookies, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Cookie method" VerticalAlignment="Center"/>
+                    <ComboBox ItemsSource="{Binding CookieMethods}" 
+                              SelectedItem="{Binding SelectedCookieMethod, Mode=TwoWay}"
+                              Grid.Column="2" Width="200"/>
+                </Grid>
+            </Border>
+
+            <Grid Visibility="{Binding UseCookies, Converter={StaticResource BoolToVisibilityConverter}}">
+                <!--Grid used to hide options until cookies are enabled. Too lazy for multiconverter-->
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <Border Grid.Row="0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Cookie location" VerticalAlignment="Center"/>
+                        <Controls:Button Command="{Binding ChangeCookieLocation}"
+                                     Grid.Column="2" Width="300">
+                            
+                            <Controls:Button.Icon>
+                                <Controls:SymbolIcon Symbol="FolderOpen20"/>
+                            </Controls:Button.Icon>
+
+                            <Controls:Button.Content>
+                                <Controls:TextBlock Text="{Binding CookiePath}" TextWrapping="NoWrap"
+                                                    TextTrimming="CharacterEllipsis"/>
+                            </Controls:Button.Content>
+                        </Controls:Button>
+                    </Grid>
+
+                    <Border.Style>
+                        <Style TargetType="Border" BasedOn="{StaticResource SettingRow}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedCookieMethod}" Value="Load from file">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                </Border>
+
+                <Border Grid.Row="1">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Select browser" VerticalAlignment="Center"/>
+                        <ComboBox ItemsSource="{Binding BrowserOptions}" 
+                              SelectedItem="{Binding SelectedBrowser, Mode=TwoWay}"
+                              Grid.Column="2" Width="200"/>
+                    </Grid>
+
+                    <Border.Style>
+                        <Style TargetType="Border" BasedOn="{StaticResource SettingRow}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedCookieMethod}" Value="Load from browser">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource SettingRow}"
+                    Visibility="{Binding UseCookies, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Ignore cookie warning"/>
+                    <Controls:ToggleSwitch Background="{DynamicResource AccentFillColorDefaultBrush}" 
+                               IsChecked="{Binding IgnoreCookieWarning, Mode=TwoWay}" Grid.Column="2"/>
+                </Grid>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

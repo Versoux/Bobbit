@@ -1,0 +1,59 @@
+﻿<UserControl xmlns:Controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" x:Class="Bobbit.Views.Controls.HelpView.AdditionalResourcesHelp"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Bobbit.Views.Controls.HelpView"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <StackPanel>
+        <Border Style="{StaticResource SettingRow}" BorderBrush="{DynamicResource AccentFillColorDefaultBrush}" BorderThickness="0">
+            <StackPanel>
+                <Controls:TextBlock Text="Additional resources" FontTypography="Title" Foreground="{DynamicResource AccentTextFillColorTertiaryBrush}"/>
+                <Border Height="1" Background="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,5,0,15"/>
+                
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                    Check out documentation and troubleshooting advice for the tools used in this application.
+                </Controls:TextBlock>
+
+                <Controls:HyperlinkButton Content="Yt-dlp documentation" Margin="0,0,0,5"
+                                          NavigateUri="https://github.com/yt-dlp/yt-dlp#readme">
+                    <Controls:HyperlinkButton.Icon>
+                        <Controls:SymbolIcon Symbol="Open20" FontSize="16"/>
+                    </Controls:HyperlinkButton.Icon>
+                </Controls:HyperlinkButton>
+
+                <Controls:HyperlinkButton Content="Yt-dlp FAQ" Margin="0,0,0,5"
+                                          NavigateUri="https://github.com/yt-dlp/yt-dlp/wiki/FAQ">
+                    <Controls:HyperlinkButton.Icon>
+                        <Controls:SymbolIcon Symbol="Open20" FontSize="16"/>
+                    </Controls:HyperlinkButton.Icon>
+                </Controls:HyperlinkButton>
+
+                <Controls:HyperlinkButton Content="Supported websites" Margin="0,0,0,5"
+                                          NavigateUri="https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md">
+                    <Controls:HyperlinkButton.Icon>
+                        <Controls:SymbolIcon Symbol="Open20" FontSize="16"/>
+                    </Controls:HyperlinkButton.Icon>
+                </Controls:HyperlinkButton>
+
+                <Controls:HyperlinkButton Content="Ffmpeg documentation" Margin="0,0,0,5"
+                                          NavigateUri="https://www.ffmpeg.org/documentation.html">
+                    <Controls:HyperlinkButton.Icon>
+                        <Controls:SymbolIcon Symbol="Open20" FontSize="16"/>
+                    </Controls:HyperlinkButton.Icon>
+                </Controls:HyperlinkButton>
+
+                <Controls:HyperlinkButton Content="Sponsorblock wiki" Margin="0,0,0,5"
+                                          NavigateUri="https://wiki.sponsor.ajay.app/w/Main_Page">
+                    <Controls:HyperlinkButton.Icon>
+                        <Controls:SymbolIcon Symbol="Open20" FontSize="16"/>
+                    </Controls:HyperlinkButton.Icon>
+                </Controls:HyperlinkButton>
+                
+                
+                
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

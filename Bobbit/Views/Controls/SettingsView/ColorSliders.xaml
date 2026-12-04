@@ -1,0 +1,69 @@
+﻿<UserControl xmlns:Controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui"  x:Class="Bobbit.Views.Controls.SettingsView.ColorSliders"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Bobbit.Views.Controls.SettingsView"
+             mc:Ignorable="d" 
+             d:DesignHeight="200" d:DesignWidth="200">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!--This invisible text is used to normalize the RGB int value lengths-->
+        <Controls:TextBlock Text="000" Grid.Column="0" Margin="5" Visibility="Hidden"/>
+
+        <Controls:TextBlock Text="{Binding RedSliderValue}" Grid.Column="0" Margin="5"/>
+        <Slider Value="{Binding RedSliderValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Column="1" Margin="15,5,20,5" Minimum="0" Maximum="255">
+            <Slider.Resources>
+                <SolidColorBrush x:Key="SliderThumbBackground" Color="#D32F2F" />
+                <!-- primary dot color -->
+
+                <!-- click and drag color -->
+                <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#B71C1C" />
+                <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#B71C1C" />
+
+                <!-- dot trim color -->
+                <SolidColorBrush x:Key="SliderThumbBorderBrush" Color="#FFFFFF" />
+            </Slider.Resources>
+        </Slider>
+
+        <Controls:TextBlock Text="{Binding GreenSliderValue}" Grid.Column="0" Grid.Row="1" Margin="5"/>
+        <Slider Value="{Binding GreenSliderValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Column="1" Grid.Row="1" Margin="15,5,20,5" Minimum="0" Maximum="255">
+            <Slider.Resources>
+                <SolidColorBrush x:Key="SliderThumbBackground" Color="#00C239" />
+                <!-- primary dot color -->
+
+                <!-- click and drag color -->
+                <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#00992D" />
+                <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#00992D" />
+
+                <!-- dot trim color -->
+                <SolidColorBrush x:Key="SliderThumbBorderBrush" Color="#FFFFFF" />
+            </Slider.Resources>
+        </Slider>
+
+        <Controls:TextBlock Text="{Binding BlueSliderValue}" Grid.Column="0" Grid.Row="2" Margin="5"/>
+        <Slider Value="{Binding BlueSliderValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Column="1" Grid.Row="2" Margin="15,5,20,5" Minimum="0" Maximum="255">
+            <Slider.Resources>
+                <SolidColorBrush x:Key="SliderThumbBackground" Color="#0060FF" />
+                <!-- primary dot color -->
+
+                <!-- click and drag color -->
+                <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#023996" />
+                <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#023996" />
+
+                <!-- dot trim color -->
+                <SolidColorBrush x:Key="SliderThumbBorderBrush" Color="#FFFFFF" />
+            </Slider.Resources>
+        </Slider>
+    </Grid>
+</UserControl>

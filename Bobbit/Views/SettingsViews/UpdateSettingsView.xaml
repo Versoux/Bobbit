@@ -1,0 +1,87 @@
+﻿<UserControl xmlns:Controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui"  x:Class="Bobbit.Views.SettingsViews.UpdateSettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Bobbit.Views.SettingsViews"
+             xmlns:behaviors="clr-namespace:Bobbit.Behaviors"
+             xmlns:template="clr-namespace:Bobbit.Views.Items.ListViewVersionItem"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800" Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}">
+    
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  CanContentScroll="False"
+                  behaviors:SmoothScrollBehavior.IsEnabled="True">
+        <StackPanel>
+
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Auto update dependencies" VerticalAlignment="Center"/>
+                    <Controls:ToggleSwitch Background="{DynamicResource AccentFillColorDefaultBrush}" 
+                                           IsChecked="{Binding AutoUpdateApp, Mode=TwoWay}" Grid.Column="2"/>
+                </Grid>
+            </Border>
+            
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Disable update icon in download queue" VerticalAlignment="Center"/>
+                    <Controls:ToggleSwitch Background="{DynamicResource AccentFillColorDefaultBrush}" 
+                                           IsChecked="{Binding DisableUpdateWarning, Mode=TwoWay}" Grid.Column="2"/>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource SettingRow}">
+                <Controls:ListView ItemsSource="{Binding Versions}">
+                    <Controls:ListView.ItemTemplate>
+                        <DataTemplate>
+                            <template:ListViewVersionItem/>
+                        </DataTemplate>
+                    </Controls:ListView.ItemTemplate>
+                </Controls:ListView>
+            </Border>
+
+            
+            
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Controls:TextBlock Text="{Binding LastCheckedString}" VerticalAlignment="Center"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="1">
+                        <Button Content="Install / Verify"
+                            Command="{Binding TestButton}"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Right"
+                            Margin="0,0,10,0"/>
+                        <Button Content="Check for updates"
+                            Command="{Binding CheckUpdatesButton}"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Right"
+                            Margin="0,0,10,0"/>
+                        <Button Content="Update"
+                            Command="{Binding UpdateAll}"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

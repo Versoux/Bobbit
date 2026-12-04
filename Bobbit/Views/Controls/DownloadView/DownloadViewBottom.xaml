@@ -1,0 +1,82 @@
+﻿<UserControl xmlns:Controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui"  x:Class="Bobbit.Views.Controls.DownloadView.DownloadViewBottom"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Bobbit.Views.Controls.DownloadView"
+             mc:Ignorable="d" 
+             d:DesignHeight="75" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <Controls:Button Command="{Binding OpenOutputPath}"
+                         ToolTip="Open download folder"
+                         Margin="5">
+
+            <Controls:Button.Content>
+                <Controls:TextBlock Text="{Binding DownloadOutputPath}" TextTrimming="WordEllipsis" MaxWidth="200" HorizontalAlignment="Right"/>
+            </Controls:Button.Content>
+            <Controls:Button.Icon>
+                <Controls:SymbolIcon Symbol="OpenFolder20" FontSize="20"/>
+            </Controls:Button.Icon>
+        </Controls:Button>
+
+        <StackPanel Orientation="Horizontal" Margin="5" Grid.Column="1" HorizontalAlignment="Center">
+
+            <Viewbox Height="25" Margin="0,0,15,0">
+                <Controls:ProgressRing IsIndeterminate="True" Visibility="{Binding IsProcessing, Converter={StaticResource BoolToVisibilityConverter}}" Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+            </Viewbox>
+            <!--<TextBlock Text="{Binding DownloadQueueStatus}" VerticalAlignment="Center"/>-->
+            <TextBlock Text="{Binding QueueStatus}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+            <TextBlock Text="|" VerticalAlignment="Center" Margin="0,0,15,0" Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+            <TextBlock Text="{Binding DownloadCount}" VerticalAlignment="Center"/>
+
+        </StackPanel>
+
+        
+        <Controls:SplitButton Command="{Binding ClearQueue}"
+                              Grid.Column="2" Margin="5">
+            
+            <Controls:SplitButton.Content>
+                <StackPanel Orientation="Horizontal">
+                    <Controls:SymbolIcon Symbol="Delete20" Margin="0,0,5,0" FontSize="20"/>
+                    <Controls:TextBlock Text="Clear all" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Controls:SplitButton.Content>
+
+            <Controls:SplitButton.Flyout>
+                <ContextMenu>
+                    <Controls:MenuItem Header="Clear completed" Command="{Binding ClearQueueCompleted}"/>
+                    <Controls:MenuItem Header="Clear errors" Command="{Binding ClearQueueErrors}"/>
+                    <Controls:MenuItem Header="Pause all" Command="{Binding PauseAll}"/>
+                    <Controls:MenuItem Header="Resume all" Command="{Binding ResumeAll}"/>
+                </ContextMenu>
+            </Controls:SplitButton.Flyout>
+        </Controls:SplitButton>
+
+
+        <Controls:Button Command="{Binding DownloadAll}"
+                         Background="{DynamicResource AccentFillColorDefaultBrush}"
+                         MouseOverBackground="{DynamicResource AccentFillColorSecondaryBrush}"
+                         Foreground="{Binding RelativeSource={RelativeSource Self}, Path=Background,
+                         Converter={StaticResource ContrastForegroundConverter}}"
+                         Grid.Column="3"
+                         Margin="5">
+
+            <Controls:Button.Icon>
+                <Controls:SymbolIcon Symbol="ArrowDownload20" FontSize="20"/>
+            </Controls:Button.Icon>
+            
+            <Controls:Button.Content>
+                <Controls:TextBlock Text="Download all"/>
+            </Controls:Button.Content>  
+        </Controls:Button>
+
+
+    </Grid>
+</UserControl>

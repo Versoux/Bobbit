@@ -1,0 +1,27 @@
+﻿<UserControl x:Class="Bobbit.Views.Items.ListViewPresetItem.ListViewPresetItem"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Bobbit.Views.Items.ListViewPresetItem"
+             mc:Ignorable="d" 
+             d:DesignHeight="50" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="150"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Text="{Binding Name}" Grid.Column="0"
+                   VerticalAlignment="Center" Margin="5,0,5,0"/>
+        
+        <TextBlock Text="{Binding PresetType}" Grid.Column="1"
+                   VerticalAlignment="Center" Margin="5,0,5,0"
+                   HorizontalAlignment="Center"/>
+        
+        <TextBlock Text="{Binding DownloadType}" Grid.Column="2"
+                   VerticalAlignment="Center" Margin="5,0,5,0"
+                   HorizontalAlignment="Center"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,42 @@
+﻿<UserControl xmlns:Controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui"  x:Class="Bobbit.Views.Items.ListViewDownloadItem.Controls.QuickOptions"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Bobbit.Views.Items.ListViewDownloadItem.Controls"
+             mc:Ignorable="d" 
+             d:DesignHeight="150" d:DesignWidth="50">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <Controls:Button Command="{Binding RemoveDownloadFromList}"
+                         CommandParameter="{Binding}"
+                         HorizontalAlignment="Center"
+                         FontSize="20"
+                         Height="45" Width="45">
+            <Controls:SymbolIcon Symbol="Delete28" HorizontalAlignment="Center" Width="40"/>
+        </Controls:Button>
+
+        <Controls:Button Command="{Binding PauseOrResumeDownload}"
+                         CommandParameter="{Binding}"
+                         HorizontalAlignment="Center"
+                         Grid.Row="1" FontSize="20"
+                         Height="45" Width="45">
+            <Controls:SymbolIcon Symbol="VideoPlayPause20" HorizontalAlignment="Center" Width="40"/>
+        </Controls:Button>
+
+        <Controls:Button Command="{Binding CopyDownloadUrl}"
+                         CommandParameter="{Binding}"
+                         HorizontalAlignment="Center"
+                         Grid.Row="2"
+                         Height="45" Width="45"
+                         FontSize="20"
+                         ToolTip="Copy URL">
+            <Controls:SymbolIcon Symbol="LinkSquare20"/>
+        </Controls:Button>            
+    </Grid>
+</UserControl>

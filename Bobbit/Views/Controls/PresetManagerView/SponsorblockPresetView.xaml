@@ -1,0 +1,276 @@
+﻿<UserControl xmlns:Controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" x:Class="Bobbit.Views.Controls.PresetManagerView.SponsorblockPresetView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Bobbit.Views.Controls.PresetManagerView"
+             xmlns:behaviors="clr-namespace:Bobbit.Behaviors"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  CanContentScroll="False"
+                  behaviors:SmoothScrollBehavior.IsEnabled="True">
+        <StackPanel Margin="0,0,10,0">
+            
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Preset name" FontWeight="SemiBold"
+                               VerticalAlignment="Center" Grid.RowSpan="2"/>
+
+                    <Controls:TextBox Grid.Column="1" Width="200" MaxLength="32"
+                             PlaceholderText="Type preset name..."
+                             Text="{Binding PresetName, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                             HorizontalAlignment="Center"/>
+                </Grid>
+            </Border> <!--Preset Name-->
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Sponsors" FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Text="Paid promotions and integrated ads"
+                               VerticalAlignment="Center" Grid.Row="1"
+                               Foreground="Gray"/>
+
+                    <TextBlock Text="Remove" Grid.Column="1"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Mark" Grid.Column="2"
+                               HorizontalAlignment="Center"/>
+
+                    <CheckBox Grid.Column="1" Grid.Row="1"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding RemoveSponsors, Mode=TwoWay}"/>
+                    <CheckBox Grid.Column="2" Grid.Row="2"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding MarkSponsors, Mode=TwoWay}"/>
+                </Grid>
+            </Border> <!--Sponsors-->
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Intro" FontWeight="SemiBold"
+                               VerticalAlignment="Center" Grid.RowSpan="2"/>
+
+                    <TextBlock Text="Remove" Grid.Column="1"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Mark" Grid.Column="2"
+                               HorizontalAlignment="Center"/>
+
+                    <CheckBox Grid.Column="1" Grid.Row="1"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding RemoveIntro, Mode=TwoWay}"/>
+                    <CheckBox Grid.Column="2" Grid.Row="2"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding MarkIntro, Mode=TwoWay}"/>
+                </Grid>
+            </Border> <!--Intro-->
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Outro" FontWeight="SemiBold"
+                               VerticalAlignment="Center" Grid.RowSpan="2"/>
+                    <TextBlock Text="Remove" Grid.Column="1"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Mark" Grid.Column="2"
+                               HorizontalAlignment="Center"/>
+
+                    <CheckBox Grid.Column="1" Grid.Row="1"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding RemoveOutro, Mode=TwoWay}"/>
+                    <CheckBox Grid.Column="2" Grid.Row="2"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding MarkOutro, Mode=TwoWay}"/>
+                </Grid>
+            </Border> <!--Outro-->
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Self promotion" FontWeight="SemiBold"
+                               VerticalAlignment="Center" Grid.RowSpan="2"/>
+                    <TextBlock Text="Remove" Grid.Column="1"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Mark" Grid.Column="2"
+                               HorizontalAlignment="Center"/>
+
+                    <CheckBox Grid.Column="1" Grid.Row="1"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding RemoveSelfPromo, Mode=TwoWay}"/>
+                    <CheckBox Grid.Column="2" Grid.Row="2"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding MarkSelfPromo, Mode=TwoWay}"/>
+                </Grid>
+            </Border> <!--Self Promo-->
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Interaction reminder" FontWeight="SemiBold"
+                               VerticalAlignment="Center" Grid.Row="0"/>
+                    <TextBlock Text="Reminders to like, comment, or subscribe"
+                               Foreground="Gray"
+                               VerticalAlignment="Center" Grid.Row="1"/>
+                    <TextBlock Text="Remove" Grid.Column="1"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Mark" Grid.Column="2"
+                               HorizontalAlignment="Center"/>
+
+                    <CheckBox Grid.Column="1" Grid.Row="1"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding RemoveInteraction, Mode=TwoWay}"/>
+                    <CheckBox Grid.Column="2" Grid.Row="2"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding MarkInteraction, Mode=TwoWay}"/>
+                </Grid>
+            </Border> <!--Interaction-->
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Preview / recap" FontWeight="SemiBold"
+                               VerticalAlignment="Center" Grid.RowSpan="2"/>
+                    <TextBlock Text="Remove" Grid.Column="1"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Mark" Grid.Column="2"
+                               HorizontalAlignment="Center"/>
+
+                    <CheckBox Grid.Column="1" Grid.Row="1"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding RemovePreview, Mode=TwoWay}"/>
+                    <CheckBox Grid.Column="2" Grid.Row="2"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding MarkPreview, Mode=TwoWay}"/>
+                </Grid>
+            </Border> <!--Preview-->
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Filler / tangent" FontWeight="SemiBold"
+                               VerticalAlignment="Center" Grid.RowSpan="2"/>
+                    <TextBlock Text="Remove" Grid.Column="1"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Mark" Grid.Column="2"
+                               HorizontalAlignment="Center"/>
+
+                    <CheckBox Grid.Column="1" Grid.Row="1"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding RemoveFiller, Mode=TwoWay}"/>
+                    <CheckBox Grid.Column="2" Grid.Row="2"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding MarkFiller, Mode=TwoWay}"/>
+                </Grid>
+            </Border> <!--Filler-->
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                        <ColumnDefinition Width="Auto" MinWidth="75"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Non-music" FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Text="Non-music segments in music-focused content"
+                               VerticalAlignment="Center" Grid.Row="1"
+                               Foreground="Gray"/>
+
+                    <TextBlock Text="Remove" Grid.Column="1"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Mark" Grid.Column="2"
+                               HorizontalAlignment="Center"/>
+
+                    <CheckBox Grid.Column="1" Grid.Row="1"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding RemoveNonMusic, Mode=TwoWay}"
+                              />
+                    <CheckBox Grid.Column="2" Grid.Row="2"
+                              HorizontalAlignment="Center"
+                              IsChecked="{Binding MarkNonMusic, Mode=TwoWay}"/>
+                </Grid>
+            </Border> <!--Music & Extra-->
+            
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

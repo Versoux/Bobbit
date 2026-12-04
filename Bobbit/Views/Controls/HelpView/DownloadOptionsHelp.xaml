@@ -1,0 +1,149 @@
+﻿<UserControl xmlns:Controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui"  x:Class="Bobbit.Views.Controls.HelpView.DownloadOptionsHelp"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Bobbit.Views.Controls.HelpView"
+             xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+             mc:Ignorable="d" 
+             d:DesignHeight="1500" d:DesignWidth="800">
+    <StackPanel>
+        <Border Style="{StaticResource SettingRow}" BorderBrush="{DynamicResource AccentFillColorDefaultBrush}" BorderThickness="0">
+            <StackPanel>
+                <Controls:TextBlock Text="Download settings" FontTypography="Title" Foreground="{DynamicResource AccentTextFillColorTertiaryBrush}"/>
+                <Border Height="1" Background="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,5,0,15"/>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                    <Bold>Note</Bold> - any changes to the following settings will only affect unstarted downloads
+                </Controls:TextBlock>
+                <Controls:TextBlock Text="Format" FontTypography="Subtitle" Margin="0,0,0,10" Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>Download type</Bold> determines what the downloader will try to get from the source URL. The supported download types are:
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,15">
+                    ● Video (includes audio by default)
+                    <LineBreak/>
+                    ● Video only
+                    <LineBreak/>
+                    ● Audio
+                    <LineBreak/>
+                    ● Thumbnail
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>File type</Bold> determines what container your downloaded file will have. File type options vary by download type.
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>Quality</Bold> tells the downloader your preferred output quality. Keep in mind, the source material may not be in your desired quality. 
+                    If your desired quality is not present, the downloader will default to the closest available quality.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,15">● Video, audio, and thumbnail quality can be set independently if applicable.</Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>Re-encoding</Bold> converts the source format during the merging/cleaning process. This is mainly a compatability option and may slow processing time.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,15">● Conversion process will fail if new codec is incompatible with chosen container (file type) </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>Embedding</Bold> adds metadata to your output file like uploader name or chapters in a YouTube video. This is disabled by default.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,15">● Split by chapters separates content into individual files for each chapter.</Controls:TextBlock>
+                
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>Subtitles</Bold> can also be embedded, and they support options like format and language. Auto-generation is optional, and availablility varies by source. Some websites do not support subtitles. 
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>Trimming</Bold> allows you to specify a particular section of the media you want to download by setting a start and end time. Providing only a start time will download everything from that point on.
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>Sponsorblock presets</Bold> can help trim unwanted sections from a video. Sections are defined outside of this app by other sponsorblock users. Presets are defined in the preset manager within the app. For more information, read the sponsorblock section.
+                </Controls:TextBlock>
+                <Controls:HyperlinkButton Content="Read the official Sponsorblock FAQ" Margin="0,0,0,15" HorizontalAlignment="Left"
+                                          NavigateUri="https://wiki.sponsor.ajay.app/w/FAQ">
+                    <Controls:HyperlinkButton.Icon>
+                        <Controls:SymbolIcon Symbol="Open20" FontSize="16"/>
+                    </Controls:HyperlinkButton.Icon>
+                </Controls:HyperlinkButton>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>Custom arguments</Bold> are defined entirely by you. They can be used to add yt-dlp settings that were not included within this app or further tailor ones that were.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,5">●
+                    <Bold>Avoid</Bold> putting sensitive information in custom arguments.
+                    <LineBreak/>
+                    ●
+                    <Bold>Only use custom args</Bold> is inteded for advanced users. This will strictly use your arguments when downloading. Can be used to "import" CLI configurations.
+                </Controls:TextBlock>
+                <Controls:HyperlinkButton Content="List of yt-dlp args" Margin="0,0,0,30" HorizontalAlignment="Left"
+                          NavigateUri="https://github.com/yt-dlp/yt-dlp#usage-and-options">
+                    <Controls:HyperlinkButton.Icon>
+                        <Controls:SymbolIcon Symbol="Open20" FontSize="16"/>
+                    </Controls:HyperlinkButton.Icon>
+                </Controls:HyperlinkButton>
+
+                
+                <Controls:TextBlock Text="Sponsorblock" TextWrapping="Wrap" FontTypography="Subtitle" Margin="0,0,0,10" Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>Sponsorblock</Bold> can be used to mark or remove sections of a video. Categories selected for removal will not be part of your end result, and marked sections will show as embedded chapters.
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5" Foreground="{DynamicResource AccentFillColorSecondaryBrush}">
+                    Categories
+                </Controls:TextBlock>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>Sponsor</Bold> refers to any paid promotion, sponsorship, or product placements
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>Intro</Bold> refers to any introductory segments
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>Outro</Bold> refers to any end credits or outro segments
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>Self promotion</Bold> refers to any unpaid promotion of the creator's products, merch, social media, etc.
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>Interaction reminder</Bold> refers to any reminder to like, comment, or subscribe
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>Preview and recap</Bold> refers to any "previously on" or teaser segments
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,15">
+                    <Bold>Filler and tangent</Bold> refers to any intermission, filler, or off-topic segments
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,20">
+                    <Bold>Non-music</Bold> refers to any non-music segments in music videos
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5" Foreground="{DynamicResource AccentFillColorSecondaryBrush}">
+                    Disclaimer
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,30">
+                    Sponsorblock may be unavailable or have inaccurate cuts in some content. Sponsorblock segments are not defined by this app.
+                </Controls:TextBlock>
+
+
+                <Controls:TextBlock Text="Presets" TextWrapping="Wrap" FontTypography="Subtitle" Margin="0,0,0,10" Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+                <Controls:TextBlock TextWrapping="Wrap" Margin="0,0,0,5">
+                    <Bold>Presets</Bold> are an easy way to save configured format and sponsorblock settings for repeated use.
+                </Controls:TextBlock>
+
+                <Controls:TextBlock TextWrapping="Wrap" Margin="20,0,0,15">
+                    ● Every preset must have a unique name. Names are <Bold>not</Bold> case sensitive, so "Music" and "music" cannot exist at the same time.
+                    <LineBreak/>
+                    ● Options like proxy, headers, impersonation, and cookies are app-wide, not preset specific. It's recommended to disable these features when they are not required.
+                </Controls:TextBlock>  
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

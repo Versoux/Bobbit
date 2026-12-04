@@ -1,0 +1,116 @@
+﻿<UserControl xmlns:Controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui"  x:Class="Bobbit.Views.SettingsViews.GeneralSettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Bobbit.Views.SettingsViews"
+             xmlns:behaviors="clr-namespace:Bobbit.Behaviors"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800" Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  CanContentScroll="False"
+                  behaviors:SmoothScrollBehavior.IsEnabled="True">
+        <StackPanel>
+
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Download output path" VerticalAlignment="Center"/>
+                    <Controls:Button Command="{Binding ChangeDownloadOutputPath}"
+                                     ToolTip="{Binding DownloadOutputPath}"
+                                 MinWidth="100" Width="350"
+                                 Grid.Column="2" Margin="0,0,5,0"
+                                 HorizontalContentAlignment="Left">
+
+                        <Controls:TextBlock Text="{Binding DownloadOutputPath}"
+                                        TextTrimming="CharacterEllipsis"/>
+
+                        <Controls:Button.Icon>
+                            <Controls:SymbolIcon Symbol="FolderOpen20"/>
+                        </Controls:Button.Icon>
+                    </Controls:Button>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Ytdlp path" VerticalAlignment="Center"/>
+                    <Controls:Button Command="{Binding ChangeYtdlpPath}"
+                                     ToolTip="{Binding YtdlpPath}"
+                                 MinWidth="100" Width="350"
+                                 Grid.Column="2" Margin="0,0,5,0"
+                                 HorizontalContentAlignment="Left">
+                        <Controls:TextBlock Text="{Binding YtdlpPath}"
+                                        TextTrimming="CharacterEllipsis"/>
+
+                        <Controls:Button.Icon>
+                            <Controls:SymbolIcon Symbol="FolderOpen20"/>
+                        </Controls:Button.Icon>
+                    </Controls:Button>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="FFmpeg path" VerticalAlignment="Center"/>
+                    <Controls:Button Command="{Binding ChangeFfmpegPath}"
+                                     ToolTip="{Binding FfmpegPath}"
+                                 MinWidth="100" Width="350"
+                                 Grid.Column="2" Margin="0,0,5,0"
+                                 HorizontalContentAlignment="Left">
+                        <Controls:TextBlock Text="{Binding FfmpegPath}"
+                                        TextTrimming="CharacterEllipsis"/>
+
+                        <Controls:Button.Icon>
+                            <Controls:SymbolIcon Symbol="FolderOpen20"/>
+                        </Controls:Button.Icon>
+                    </Controls:Button>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource SettingRow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Deno path" VerticalAlignment="Center"/>
+                    <Controls:Button Command="{Binding ChangeDenoPath}"
+                                     ToolTip="{Binding DenoPath}"
+                                 MinWidth="100" Width="350"
+                                 Grid.Column="2" Margin="0,0,5,0"
+                                 HorizontalContentAlignment="Left">
+                        <Controls:TextBlock Text="{Binding DenoPath}"
+                                        TextTrimming="CharacterEllipsis"/>
+
+                        <Controls:Button.Icon>
+                            <Controls:SymbolIcon Symbol="FolderOpen20"/>
+                        </Controls:Button.Icon>
+                    </Controls:Button>
+                </Grid>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+    

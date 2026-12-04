@@ -1,0 +1,74 @@
+﻿<UserControl xmlns:Controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" x:Class="Bobbit.Views.Controls.PresetManagerView.PresetManagerOptions"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Bobbit.Views.Controls.PresetManagerView"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="200" Background="{DynamicResource ApplicationBackgroundBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            
+            <StackPanel.Style>
+                <Style TargetType="StackPanel">
+                    <Setter Property="Visibility" Value="Visible"/>
+
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsEditingPreset}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </StackPanel.Style>
+            
+            <TextBlock Text="Preset type"
+                   HorizontalAlignment="Left"
+                   Margin="10,10,0,2"/>
+            <ComboBox ItemsSource="{Binding PresetFilters}"
+                  SelectedItem="{Binding SelectedPresetFilter}"
+                  Height="Auto"
+                  Margin="10,0,10,0"/>
+            <TextBlock Text="Search"
+                       HorizontalAlignment="Left"
+                       Margin="10,10,0,2"/>
+            <Controls:TextBox  Text="{Binding SearchTerm, Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                               PlaceholderText="Search by name..."
+                      Height="Auto"
+                      Margin="10,0,10,0"/>
+
+            <Button Content="New preset"
+                    Command="{Binding CreateNewPreset}"
+                    Margin="10,25,10,0"
+                    Height="Auto" HorizontalAlignment="Stretch"/>
+            <Button Content="Edit selected"
+                    Command="{Binding EditPreset}"
+                    Margin="10,15,10,0"
+                    Height="Auto" HorizontalAlignment="Stretch"/>
+            <Button Content="Delete selected"
+                    Command="{Binding DeletePreset}"
+                    Margin="10,15,10,0"
+                    Height="Auto" HorizontalAlignment="Stretch"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,10"
+                    Visibility="{Binding IsEditingPreset, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Button Content="Back"
+                    Command="{Binding BackButton}"
+                    Margin="10,15,10,0"
+                    Height="Auto" HorizontalAlignment="Stretch"/>
+            <Button Content="Save"
+                    Command="{Binding SavePreset}"
+                    Margin="10,15,10,0"
+                    Height="Auto" HorizontalAlignment="Stretch"/>
+            <Button Content="Reset to Default"
+                    Command="{Binding ResetPreset}"
+                    Margin="10,15,10,0"
+                    Height="Auto" HorizontalAlignment="Stretch"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

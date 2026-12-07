@@ -33,7 +33,7 @@ Bobbit is a modern, lightweight, windows-only interface for yt-dlp.
 - **Deno** for JavaScript runtime support
 
 ## Privacy
-- Bobbit does not collect any usage data, analytics or telemetry. All settings are store locally and encrypted.
+- Bobbit does not collect any usage data, analytics or telemetry. All settings are stored locally and encrypted.
 
 ## Experiencing issues?
 [Report it here](https://github.com/Versoux/Bobbit/issues/new)

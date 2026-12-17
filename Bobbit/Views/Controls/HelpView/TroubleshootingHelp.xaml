@@ -145,7 +145,7 @@
                     Having issues with the app? 
                 </Controls:TextBlock>
                 <Controls:HyperlinkButton Content="Fill out a bug report" Margin="0,0,0,30"
-                          NavigateUri="https://github.com/yt-dlp/yt-dlp#output-template">
+                          NavigateUri="https://github.com/Versoux/Bobbit/issues/new">
                     <Controls:HyperlinkButton.Icon>
                         <Controls:SymbolIcon Symbol="Open20" FontSize="16"/>
                     </Controls:HyperlinkButton.Icon>

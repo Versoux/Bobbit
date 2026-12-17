@@ -30,11 +30,28 @@ namespace Bobbit.ViewModels
             set { _isVideoRelevant = value; OnPropertyChanged(); }
         }
 
+        private bool GetVideoRelevancy()
+        {
+            if (SelectedDownloadType == "Audio" || 
+                SelectedDownloadType == "Thumbnail") return false;
+
+            return true;
+        }
+
         private bool _isAudioRelevant = false;
         public bool IsAudioRelevant
         {
             get { return _isAudioRelevant; }
             set { _isAudioRelevant = value; OnPropertyChanged(); }
+        }
+
+        private bool GetAudioRelevancy()
+        {
+            if (SelectedDownloadType == "Video Only" || 
+                SelectedDownloadType == "Thumbnail" || 
+                SelectedAudioQuality == "Lossless") return false;
+
+            return true;
         }
 
         private bool _isSponsorblockRelevant = false;
@@ -55,34 +72,18 @@ namespace Bobbit.ViewModels
             {
                 _selectedDownloadType = value; OnPropertyChanged();
 
-                if (value == "Video")
-                {
-                    IsVideoRelevant = true;
-                    IsAudioRelevant = true;
-                }
-                else if (value == "Video Only")
-                {
-                    IsVideoRelevant = true;
-                    IsAudioRelevant = false;
-                }
-                else if (value == "Audio")
-                {
-                    IsVideoRelevant = false;
-                    IsAudioRelevant = true;
-                    RecodeVideo = false; // hide irrelevant options
-                }
-                else if (value == "Thumbnail")
-                {
-                    EmbeddingEnabled = false; // thumbnail does not support embedding
-                    IsVideoRelevant = false;
-                    IsAudioRelevant = false;
-                    RecodeVideo = false;
-                }
+                IsVideoRelevant = GetVideoRelevancy();
+                IsAudioRelevant = GetAudioRelevancy();
+
+                if (value == "Thumbnail") EmbeddingEnabled = false; // thumbnail does not support embedding
+                if (!IsVideoRelevant && RecodeVideo) RecodeVideo = false;
 
                 FileTypes = FormatOptions.GetFileTypeOptions(value);
+
                 OnPropertyChanged(nameof(FileTypes));
                 OnPropertyChanged(nameof(IsThumbnailQualityRelevant));
                 OnPropertyChanged(nameof(IsThumbnailSelected));
+
                 SelectedFileType = FileTypes.FirstOrDefault() ?? "";
             }
         }
@@ -96,32 +97,42 @@ namespace Bobbit.ViewModels
             {
                 _selectedFileType = value; OnPropertyChanged();
 
-                VideoQualityOptions = FormatOptions.GetQualityOptions(value);
-                OnPropertyChanged(nameof(VideoQualityOptions));
-                SelectedVideoQuality = VideoQualityOptions.FirstOrDefault() ?? "";
+                if (SelectedDownloadType.Contains("Video"))
+                {
+                    VideoQualityOptions = FormatOptions.GetQualityOptions(value);
+                    SelectedVideoQuality = VideoQualityOptions.FirstOrDefault() ?? "";
 
-                VideoCodecOptions = FormatOptions.GetVideoCodecOptions(value);
-                OnPropertyChanged(nameof(VideoCodecOptions));
-                SelectedVideoCodec = VideoCodecOptions.FirstOrDefault() ?? "";
+                    VideoCodecOptions = FormatOptions.GetVideoCodecOptions(value);
+                    SelectedVideoCodec = VideoCodecOptions.FirstOrDefault() ?? "";
+                }
 
-                AudioCodecOptions = FormatOptions.GetAudioCodecOptions(value);
-                OnPropertyChanged(nameof(AudioCodecOptions));
-                SelectedAudioCodec = AudioCodecOptions.FirstOrDefault() ?? "";
+                if (SelectedDownloadType.Contains("Video") || SelectedDownloadType.Equals("Audio"))
+                {
+                    AudioCodecOptions = FormatOptions.GetAudioCodecOptions(value);
+                    SelectedAudioCodec = AudioCodecOptions.FirstOrDefault() ?? "";
 
-                AudioQualityOptions = FormatOptions.GetQualityOptions(SelectedAudioCodec);
-                OnPropertyChanged(nameof(AudioQualityOptions));
-                SelectedAudioQuality = AudioQualityOptions.FirstOrDefault() ?? "";
+                    AudioQualityOptions = FormatOptions.GetQualityOptions(SelectedAudioCodec);
+                    SelectedAudioQuality = AudioQualityOptions.FirstOrDefault() ?? "";
+
+                    IsAudioRelevant = GetAudioRelevancy(); // disables manual Kbps input when audio quality is "Lossless"
+                    if (!IsAudioRelevant && IsAudioQualityManual) IsAudioQualityManual = false;
+                }
 
                 if (SelectedDownloadType == "Thumbnail")
                 {
                     ThumbnailQualityOptions = FormatOptions.GetQualityOptions(value);
-                    OnPropertyChanged(nameof(ThumbnailQualityOptions));
                     SelectedThumbnailQuality = ThumbnailQualityOptions.FirstOrDefault() ?? "";
                 }
             }
         }
 
-        public string[] VideoQualityOptions { get; set; } = [];
+        private string[] _videoQualityOptions = [];
+        public string[] VideoQualityOptions
+        {
+            get => _videoQualityOptions;
+            set { _videoQualityOptions = value; OnPropertyChanged(); }
+        }
+
         private string _selectedVideoQuality = "";
         public string SelectedVideoQuality
         {
@@ -132,7 +143,13 @@ namespace Bobbit.ViewModels
             }
         }
 
-        public string[] VideoCodecOptions { get; set; } = [];
+        private string[] _videoCodecOptions = [];
+        public string[] VideoCodecOptions
+        {
+            get => _videoCodecOptions;
+            set { _videoCodecOptions = value; OnPropertyChanged(); }
+        }
+
         private string _selectedVideoCodec = "";
         public string SelectedVideoCodec
         {
@@ -147,12 +164,26 @@ namespace Bobbit.ViewModels
             set { _recodeVideo = value; OnPropertyChanged(); }
         }
 
-        public string[] AudioQualityOptions { get; set; } = [];
-        private string _selectedAudioQuality = "";
+        private string[] _audioQualityOptions = [];
+        public string[] AudioQualityOptions
+        {
+            get => _audioQualityOptions; 
+            set { _audioQualityOptions= value; OnPropertyChanged(); }
+        }
+
+        private string _selectedAudioQuality = "Auto";
         public string SelectedAudioQuality
         {
             get => _selectedAudioQuality;
-            set { _selectedAudioQuality = value; OnPropertyChanged(); }
+            set 
+            {
+                if (value == "") 
+                    _selectedAudioQuality = "Auto";
+                else 
+                    _selectedAudioQuality = value; 
+
+                OnPropertyChanged(); 
+            }
         }
 
         private bool _isAudioQualityManual = false;
@@ -169,7 +200,13 @@ namespace Bobbit.ViewModels
             set { _manualAudioQuality = value; OnPropertyChanged(); }
         }
 
-        public string[] AudioCodecOptions { get; set; } = [];
+        private string[] _audioCodecOptions = [];
+        public string[] AudioCodecOptions
+        {
+            get => _audioCodecOptions;
+            set { _audioCodecOptions = value; OnPropertyChanged(); }
+        }
+
         private string _selectedAudioCodec = "";
         public string SelectedAudioCodec
         {
@@ -740,7 +777,7 @@ namespace Bobbit.ViewModels
             SponsorblockPreset = SelectedSponsorblockPreset,
             CustomArgsOnly = CustomArgsOnly,
             CustomArgs = CustomArgs,
-            // Id is given by save method, otherwise IsDirty become recursive or true every time
+            // Id is given by save method, otherwise IsDirty is always true
         };
 
         public FormatPresetSettingsViewModel()

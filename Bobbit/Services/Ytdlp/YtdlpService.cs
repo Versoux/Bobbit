@@ -57,10 +57,18 @@ namespace Bobbit.Services.Ytdlp
                 {
                     if (string.IsNullOrWhiteSpace(e.Data)) return;
 
+                    //LogService.LogDebug(e.Data);
+
                     if (e.Data.StartsWith("[progress]"))
                     {
                         ReportProgress(e.Data, item);
                     }
+
+                    else if (e.Data.StartsWith("Merging"))
+                        item.State |= DownloadState.Merging;
+
+                    else if (e.Data.StartsWith("Deleting original file"))
+                        item.State = DownloadState.Cleaning;
                 };
 
                 process.BeginOutputReadLine();
@@ -80,21 +88,18 @@ namespace Bobbit.Services.Ytdlp
                 }
             }
         }
+
         public void ReportProgress(string output, DownloadItem item)  //Parses Progress from Download Output
         {
             var parts = output.Split('|');
+            var downloadState = DownloadState.Downloading;
+
             if (parts.Length == 9)
-            {
-                var downloadState = DownloadState.Downloading;
+            { 
                 if (parts[7] != "none")
                     downloadState = DownloadState.DownloadingVideo;
                 else if (parts[8] != "none")
                     downloadState = DownloadState.DownloadingAudio;
-
-                if (output.StartsWith("Merging"))
-                    downloadState |= DownloadState.Merging;
-                else if (output.StartsWith("Deleting original file"))
-                    downloadState = DownloadState.Cleaning;
 
                 double downloadedBytes = parts[2].Trim() != "NA" ? double.Parse(parts[2].Trim()) : 0;
 
@@ -123,7 +128,6 @@ namespace Bobbit.Services.Ytdlp
                 };
             }
         }
-
 
         private async Task<string?> FetchMetadata(SettingsService settingsService, string url)
         {
@@ -211,6 +215,7 @@ namespace Bobbit.Services.Ytdlp
             }
             else return null;
         }
+
         private async Task<DownloadItem?> DeserializeIntoDownloadItem(string json)
         {
             try
@@ -311,7 +316,6 @@ namespace Bobbit.Services.Ytdlp
             }
         }
 
-
         public static async Task<List<string>> GetImpersonationTargetsAsync(string ytdlpPath)
         {
             var targets = new List<string>();
@@ -377,7 +381,5 @@ namespace Bobbit.Services.Ytdlp
             }
             return targets;
         }
-
-
     }
 }

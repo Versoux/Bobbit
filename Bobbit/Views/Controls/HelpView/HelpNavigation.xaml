@@ -57,13 +57,13 @@
                 </Controls:HyperlinkButton.Icon>
             </Controls:HyperlinkButton>
             <Controls:HyperlinkButton Content="Report a problem" HorizontalAlignment="Left" Margin="0,0,0,10"
-                          NavigateUri="https://github.com/Versoux/Bobbit">
+                          NavigateUri="https://github.com/Versoux/Bobbit/issues/new">
                 <Controls:HyperlinkButton.Icon>
                     <Controls:SymbolIcon Symbol="Open20" FontSize="16"/>
                 </Controls:HyperlinkButton.Icon>
             </Controls:HyperlinkButton>
 
-            <Controls:TextBlock Text="Version 1.0.0" HorizontalAlignment="Center" Margin="5"/>
+            <Controls:TextBlock Text="Version 1.0.1" HorizontalAlignment="Center" Margin="5"/>
 
         </StackPanel>
     </Grid>

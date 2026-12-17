@@ -26,24 +26,11 @@ namespace Bobbit.Services.Ytdlp
             BuildCustomArgs(downloadArgs, format);
 
             string args = string.Join(" ", downloadArgs);
-            LogService.LogDebug(args, "ArgBuilder");
+            //LogService.LogDebug(args, "ArgBuilder");
             return args;
         }
 
         private static string VideoQualityToArg(string quality) => quality switch
-        {
-            "Highest" => "bestvideo+bestaudio/b",
-            "2160p" => "bestvideo[height<=2160]+bestaudio/b",
-            "1440p" => "bestvideo[height<=1440]+bestaudio/b",
-            "1080p" => "bestvideo[height<=1080]+bestaudio/b",
-            "720p" => "bestvideo[height<=720]+bestaudio/b",
-            "480p" => "bestvideo[height<=480]+bestaudio/b",
-            "360p" => "bestvideo[height<=360]+bestaudio/b",
-            "Lowest" => "worstvideo+worstaudio/w",
-            _ => "bestvideo+bestaudio/b"
-        };
-
-        private static string VideoOnlyQualityToArg(string quality) => quality switch
         {
             "Highest" => "bestvideo",
             "2160p" => "bestvideo[height<=2160]",
@@ -58,22 +45,20 @@ namespace Bobbit.Services.Ytdlp
 
         private static string AudioQualityToArg(string quality) => quality switch
         {
-            "Highest" => ("-f bestaudio/b --audio-quality 0"),
-            "320kbps" => ("--audio-quality 320k"),
-            "256kbps" => ("--audio-quality 256k"),
-            "192kbps" => ("--audio-quality 192k"),
-            "128kbps" => ("--audio-quality 128k"),
-            "96kbps" => ("--audio-quality 96k"),
-            "Lowest" => ("-f worstaudio/w --audio-quality 9"),
-            _ => ("-f bestaudio/b --audio-quality 0")
+            "Highest" => ("bestaudio"),
+            "320kbps" => ("bestaudio[abr<=320]"),
+            "256kbps" => ("bestaudio[abr<=256]"),
+            "192kbps" => ("bestaudio[abr<=192]"),
+            "128kbps" => ("bestaudio[abr<=128]"),
+            "96kbps" => ("bestaudio[abr<=96]"),
+            "Lowest" => ("worstaudio"),
+            _ => ("bestaudio")
         };
 
         private static void BuildFormatArgs(List<string> args, FormatPreset format)
         {
             var downloadType = format.DownloadType;
             var fileType = format.FileType;
-
-            Debug.WriteLine($"DEUBG [ArgBuilder]: Download type is \"{downloadType}\"");
 
             if (downloadType == "Audio")
             {
@@ -88,11 +73,10 @@ namespace Bobbit.Services.Ytdlp
                 }
 
                 if (format.IsManualVbr && format.AudioBitrate != "0")
-                    args.Add($"--audio-quality {format.AudioBitrate}k");
+                    args.Add($"\"-f bestaudio[abr<={format.AudioBitrate}]\"");
                 else
                 {
-                    var arg = AudioQualityToArg(format.AudioQuality);
-                    args.Add(arg);
+                    args.Add($"\"-f {AudioQualityToArg(format.AudioQuality)}\"");
                 }
 
             }
@@ -100,11 +84,11 @@ namespace Bobbit.Services.Ytdlp
             {
                 if (!downloadType.Contains("Only")) // video only
                 {
-                    args.Add($"-f \"{VideoQualityToArg(format.VideoQuality)}\"");
+                    args.Add($"-f \"{VideoQualityToArg(format.VideoQuality)}+{AudioQualityToArg(format.AudioQuality)}\"");
                     //args.Add("--audio-multistreams"); // turn this into an option
                 }
                 else
-                    args.Add($"-f \"{VideoOnlyQualityToArg(format.VideoQuality)}\"");
+                    args.Add($"-f \"{VideoQualityToArg(format.VideoQuality)}\"");
 
                 if (fileType != "Auto")
                 {

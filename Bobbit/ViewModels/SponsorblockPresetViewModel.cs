@@ -330,7 +330,7 @@ namespace Bobbit.ViewModels
             MarkPreview = MarkPreview,
             MarkSelfPromo = MarkSelfPromo,
             MarkSponsors = MarkSponsors,
-            // Id is given by save method, otherwise IsDirty becomes recursive or always true
+            // Id is given by save method, otherwise IsDirty is always true
         };
 
         public SponsorblockPresetViewModel()

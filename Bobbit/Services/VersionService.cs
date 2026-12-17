@@ -24,7 +24,7 @@ namespace Bobbit.Services
         {
             DefaultRequestHeaders =
             {
-                UserAgent = { new ProductInfoHeaderValue("Bobbit", "1.0.0") }
+                UserAgent = { new ProductInfoHeaderValue("Bobbit", "1.0.1") }
             }
         };
 

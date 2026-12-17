@@ -11,6 +11,12 @@ namespace Bobbit.Models
         {
             public static readonly string[] AudioContainers = ["Auto", "mp3", "m4a", "opus", "ogg", "flac", "wav", "aac"];
 
+            public static class AUTO
+            {
+                public static readonly string[] AudioCodecs = ["Auto"];
+                public static readonly string[] QualityOptions = ["Highest", "Lowest"];
+            }
+
             public static class MP3
             {
                 public static readonly string[] AudioCodecs = ["mp3"];
@@ -134,7 +140,7 @@ namespace Bobbit.Models
             "opus" => FormatOptions.Audio.OPUS.QualityOptions,
             "ogg" or "vorbis" => FormatOptions.Audio.OGG.QualityOptions,
             "flac" => FormatOptions.Audio.FLAC.QualityOptions,
-            "wav" => FormatOptions.Audio.WAV.QualityOptions,
+            "wav" or "pcm" => FormatOptions.Audio.WAV.QualityOptions,
             "aac" => FormatOptions.Audio.AAC.QualityOptions,
 
             // video
@@ -160,7 +166,7 @@ namespace Bobbit.Models
             "mkv" => FormatOptions.Video.MKV.VideoCodecs,
             "webm" => FormatOptions.Video.WEBM.VideoCodecs,
 
-            "Auto" => ["Automatic"],
+            "Auto" => ["Auto"],
 
             _ => []
         };
@@ -181,7 +187,7 @@ namespace Bobbit.Models
             "mkv" => FormatOptions.Video.MKV.AudioCodecs,
             "webm" => FormatOptions.Video.WEBM.AudioCodecs,
 
-            "Auto" => ["Automatic"],
+            "Auto" => ["Auto"],
 
             _ => []
         };

@@ -65,7 +65,7 @@
                     Command="{Binding SavePreset}"
                     Margin="10,15,10,0"
                     Height="Auto" HorizontalAlignment="Stretch"/>
-            <Button Content="Reset to Default"
+            <Button Content="Reset to default"
                     Command="{Binding ResetPreset}"
                     Margin="10,15,10,0"
                     Height="Auto" HorizontalAlignment="Stretch"/>

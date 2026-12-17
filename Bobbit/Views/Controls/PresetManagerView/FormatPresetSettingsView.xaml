@@ -197,13 +197,10 @@
                         <TextBlock Text="Audio compression level" FontWeight="SemiBold" VerticalAlignment="Center"/>
                         <Controls:SymbolIcon Symbol="QuestionCircle20" Grid.Column="1" Margin="10,0,0,0"
                                          HorizontalAlignment="Left" VerticalAlignment="Center"
-                                         ToolTip="0 = larger file size (faster encoding), 8 = smaller file size (slower encoding)"/>
-
-                        <TextBox Grid.Column="2" VerticalAlignment="Center" VerticalContentAlignment="Center"
-                             Text="{Binding AudioCompressionLevel}"
-                             Width="100"/>
+                                         ToolTip="0 = larger file size (faster encoding), 8 = smaller file size (slower encoding)"/>                       
 
                         <TextBlock Grid.Column="1" VerticalAlignment="Center" Margin="0,0,10,0"
+                                   HorizontalAlignment="Right"
                                Text="{Binding CompressionSliderValue}"/>
 
                         <Slider Grid.Column="2" VerticalAlignment="Center"

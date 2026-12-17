@@ -282,7 +282,7 @@
                         </Controls:HyperlinkButton.Icon>                        
                     </Controls:HyperlinkButton>
                     <Controls:TextBox Text="{Binding CustomNameTemplate, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
-                                      Grid.Column="2" Grid.Row="2" Width="300" PlaceholderText="Name Example"/>
+                                      Grid.Column="2" Grid.Row="2" Width="300" PlaceholderText="Enter custom template..."/>
                 </Grid>
             </Border>
 

@@ -66,7 +66,7 @@ namespace Bobbit.ViewModels
 
             if (SelectedLogLevel != "All" && entry.Level.ToString() != SelectedLogLevel) return false;
             if (SelectedLogCategory != "All" && LogService.TrimEntryCategory(entry.Category) != SelectedLogCategory) return false;
-            if (!string.IsNullOrWhiteSpace(SearchTerm) && !entry.Message.Contains(SearchTerm)) return false;
+            if (!string.IsNullOrWhiteSpace(SearchTerm) && !entry.Message.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase)) return false;
 
             return true;
         }

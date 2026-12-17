@@ -1,4 +1,4 @@
-## Update history
+## Changelog
 ### v1.0.1
 - Fixed **Merging** and **Cleaning** states not showing on download items
 - Fixed quality options not populating when WAV is selected

@@ -1,5 +1,5 @@
-# Bobbit 
-Bobbit is a modern, lightweight, windows-only interface for yt-dlp.
+# Bobbit
+Bobbit is a modern, lightweight, windows-only interface for yt-dlp. [view changes](https://github.com/Versoux/Bobbit/blob/master/CHANGELOG.md)
 
 ## Features
 - Download audio/video files from 1000+ [supported sites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
@@ -11,11 +11,11 @@ Bobbit is a modern, lightweight, windows-only interface for yt-dlp.
 
 ## Screenshots
 <p>
-  <img width="350" height="262" alt="BobbitScreenshotLightDark" src="https://github.com/user-attachments/assets/9a96fdab-f4c8-4a67-80ad-50d85d58fc55" />
-  <img width="350" height="262" alt="BobbitScreenshotDependency" src="https://github.com/user-attachments/assets/3e53f49b-dfd1-49e4-bef6-76f66f327810" />
-  <img width="350" height="262" alt="BobbitScreenshotPresetList" src="https://github.com/user-attachments/assets/ed46c7a0-9134-4c75-947a-f07914483f16" />
-  <img width="350" height="262" alt="BobbitScreenshotPresetView" src="https://github.com/user-attachments/assets/679edfa2-c1e0-4480-a5e9-65126bfbcac4" />
-</p> 
+  <img width="350" height="262" alt="BobbitScreenshotMainLight" src="https://github.com/user-attachments/assets/727baa46-eff0-449e-bc41-bf4d36ecc8e4" />
+  <img width="350" height="262" alt="BobbitScreenshotMain" src="https://github.com/user-attachments/assets/9d67a9d0-81d0-4aed-9a2e-c28ba5a7e72f" />
+  <img width="350" height="262" alt="BobbitScreenshotPresetList" src="https://github.com/user-attachments/assets/caea31b5-f355-4e86-93b5-45bb4c705ffd" />
+  <img width="350" height="262" alt="BobbitScreenshotPresetView" src="https://github.com/user-attachments/assets/13111293-317a-4385-a31f-30aaa9f13d11" />
+</p>
 
 ## Requirements
 - Windows 10 or newer
@@ -39,5 +39,6 @@ Bobbit is a modern, lightweight, windows-only interface for yt-dlp.
 [Report it here](https://github.com/Versoux/Bobbit/issues/new)
 
 Please include:
-- Relevant log errors
+- Bobbit version
 - Dependency versions
+- Relevant error logs
